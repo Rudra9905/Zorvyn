@@ -132,19 +132,21 @@ jdbc:postgresql://<host>/<database>?sslmode=require
 
 ### 2) Render web service setup
 
-Create a new Web Service on Render using this repo.
+If Render shows Java runtime, use the normal Java setup.
 
-Build command:
+If Render does not show Java and only supports Docker in your screen, use Docker mode:
 
-```text
-./mvnw clean package -DskipTests
-```
+1. Language/Runtime: `Docker`
+2. Branch: `main`
+3. Root Directory: `demo`
+4. Dockerfile Path: `demo/Dockerfile`
 
-Start command:
+No separate build/start command is required in Docker mode because the `Dockerfile` handles both.
 
-```text
-java -jar target/demo-0.0.1-SNAPSHOT.jar
-```
+For Java mode (if available), use:
+
+- Build command: `./mvnw clean package -DskipTests`
+- Start command: `java -jar target/demo-0.0.1-SNAPSHOT.jar`
 
 ### 3) Add Render environment variables
 
