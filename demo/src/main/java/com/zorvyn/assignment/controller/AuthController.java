@@ -25,7 +25,8 @@ public class AuthController {
     private JwtUtil jwtUtil;
     @Autowired
     private PasswordEncoder passwordEncoder;
-
+    
+    // The register endpoint allows new users to sign up by providing their name, email, password, role, and status. It validates the input, checks for existing email, saves the user with an encoded password, and returns a JWT token along with the user details.
     @PostMapping("/register")
     public Map<String, Object> register(@RequestBody User req) {
 
@@ -53,6 +54,7 @@ public class AuthController {
                 "token", token);
     }
 
+    // The login endpoint authenticates users by verifying their email and password. It checks if the user exists, validates the password (including a backward compatibility check for plain-text passwords), and returns a JWT token if authentication is successful.
     @PostMapping("/login")
     public String login(@RequestBody User req) {
 

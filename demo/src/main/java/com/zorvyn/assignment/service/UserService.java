@@ -11,6 +11,8 @@ import com.zorvyn.assignment.Enums.Status;
 import com.zorvyn.assignment.Repositories.UserRepository;
 import com.zorvyn.assignment.entity.User;
 
+
+//basic service for user crud operation
 @Service
 public class UserService {
 

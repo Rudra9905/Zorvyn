@@ -27,7 +27,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-
+//This  will help us to give role based access to users and also to disable csrf for our stateless API. We will also add our custom JWT filter before the UsernamePasswordAuthenticationFilter to ensure that JWT validation happens before any authentication logic.
         http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()

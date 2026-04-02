@@ -12,6 +12,8 @@ import com.zorvyn.assignment.entity.Record;
 
 public class RecordSpecification {
 
+
+    // the filter method who help us to filter the request by type , category , date range.
     public static Specification<Record> filter(
             RecordType type,
             String category,

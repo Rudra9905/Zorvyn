@@ -23,6 +23,8 @@ public class DashboardService {
         @Autowired
         private RecordRepository repo;
 
+        //A service who handle the business logic for the dashboard controller.
+        // It aggrigate the data , and then return the summary.
         public Map<String, Object> summary(User authenticatedUser) {
 
                 List<Record> records = getScopedRecords(authenticatedUser);
@@ -41,6 +43,8 @@ public class DashboardService {
                                 "balance", income - expense);
         }
 
+
+        // The analytics method provides insights into the user's financial records, such as categorization of expenses, trends over time.
         public Map<String, Object> analytics(User authenticatedUser) {
 
                 List<Record> records = getScopedRecords(authenticatedUser);
@@ -59,6 +63,7 @@ public class DashboardService {
                                 "byTypeCount", byTypeCount);
         }
 
+        // The trends method analyzes the user's financial records to identify trends over time, such as monthly income and expenses, and returns a map of month-year to net amount (income - expenses).
         public Map<String, Double> trends(User authenticatedUser) {
 
                 List<Record> records = getScopedRecords(authenticatedUser);
@@ -80,6 +85,8 @@ public class DashboardService {
                                                 LinkedHashMap::new));
         }
 
+
+        // The categoryWise method analyzes the user's financial records to calculate the total expenses for each category and returns a map of category to total expense amount.
         public Map<String, Double> categoryWise(User authenticatedUser) {
 
                 List<Record> records = getScopedRecords(authenticatedUser);
@@ -91,6 +98,7 @@ public class DashboardService {
                                                 Collectors.summingDouble(Record::getAmount)));
         }
 
+        // A helper method to get records based on user role. Admins and Analysts can see all records, while Viewers can only see their own records.
         private List<Record> getScopedRecords(User authenticatedUser) {
                 if (authenticatedUser.getRole() == Role.ADMIN || authenticatedUser.getRole() == Role.ANALYST) {
                         return repo.findAll();

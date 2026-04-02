@@ -15,6 +15,9 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+
+
+//Record class that acutally store in DB
 @Entity
 @Table(name = "records")
 @Getter

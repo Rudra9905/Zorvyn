@@ -18,6 +18,7 @@ public class DashboardController {
     @Autowired
     private DashboardService dashboardService;
 
+    // The summary endpoint provides an overview of the user's financial data, including total income, total expenses, and net balance.
     @GetMapping("/summary")
     public Map<String, Object> getSummary() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -25,6 +26,7 @@ public class DashboardController {
         return dashboardService.summary(authenticatedUser);
     }
 
+    // The analytics endpoint offers insights into the user's financial records, such as categorization of expenses, trends over time, and distribution of income vs. expenses.
     @GetMapping("/analytics")
     public Map<String, Object> getAnalytics() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();

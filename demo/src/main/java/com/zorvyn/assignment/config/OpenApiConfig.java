@@ -10,6 +10,8 @@ import io.swagger.v3.oas.annotations.security.SecurityScheme;
 
 import org.springframework.context.annotation.Configuration;
 
+
+
 @Configuration
 @OpenAPIDefinition(info = @Info(title = "Zorvyn Finance API", version = "v1", description = "Role-based financial records API with analytics and user management.", contact = @Contact(name = "Zorvyn Team"), license = @License(name = "For Internship Assessment")))
 @SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, bearerFormat = "JWT", scheme = "bearer", in = SecuritySchemeIn.HEADER)

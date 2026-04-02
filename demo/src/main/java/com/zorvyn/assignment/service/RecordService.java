@@ -48,6 +48,7 @@ public class RecordService {
         return repo.save(record);
     }
 
+    //paginated and filterable method to get records based on type, category, date range, and user scope.
     public Page<Record> getAll(
             RecordType type,
             String category,

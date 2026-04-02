@@ -8,6 +8,7 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalException {
 
+    //Exception handler who display error code and message when any exception occur in our application. It catches all exceptions and returns a bad request response with the error message in the body.
     @ExceptionHandler(Exception.class)
     public ResponseEntity<?> handle(Exception e) {
         return ResponseEntity

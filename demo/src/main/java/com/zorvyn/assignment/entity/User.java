@@ -13,6 +13,8 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+
+//User class that acutally store in DB
 @Entity
 @Table(name = "users")
 @Getter

@@ -39,6 +39,7 @@ public class RecordController {
         return mapToResponse(saved);
     }
 
+    // Helper method to convert Record entity to RecordResponse DTO
     private RecordResponse mapToResponse(Record record) {
         RecordResponse response = new RecordResponse();
         response.setId(record.getId());
@@ -69,6 +70,7 @@ public class RecordController {
         return records.map(this::mapToResponse);
     }
 
+    // The getByUserId endpoint allows users to retrieve financial records for a specific user ID, with optional filtering by type, category, and date range.
     @GetMapping("/{id}")
     public Page<RecordResponse> getByUserId(
             @PathVariable Long id,
@@ -88,12 +90,16 @@ public class RecordController {
         return records.map(this::mapToResponse);
     }
 
+
+    // The update endpoint allows administrators to modify an existing financial record by its ID. 
     @PutMapping("/{id}")
     public RecordResponse update(@PathVariable Long id, @RequestBody RecordRequest req) {
         Record updated = service.update(id, req);
         return mapToResponse(updated);
     }
 
+
+    // The delete endpoint allows administrators to remove a specific financial record by its ID.
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         service.delete(id);

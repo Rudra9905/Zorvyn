@@ -24,6 +24,7 @@ public class JwtFilter extends OncePerRequestFilter {
     @Autowired
     private UserRepository userRepository;
 
+    //A custom filter that intercepts the http request and check the JWT token.
     @Override
     protected void doFilterInternal(HttpServletRequest req,
                                     HttpServletResponse res,
@@ -31,7 +32,7 @@ public class JwtFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         String auth = req.getHeader("Authorization");
-
+        
         if (auth != null && auth.startsWith("Bearer ")) {
             String token = auth.substring(7);
             String email = jwtUtil.extractEmail(token);
